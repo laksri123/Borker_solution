@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="module_category_broker_solution">
+        <field name="name">Broker Solution</field>
+    </record>
+
+    <record id="group_broker_user" model="res.groups">
+        <field name="name">Broker User</field>
+        <field name="category_id" ref="module_category_broker_solution"/> <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/> 
+    </record>
+</odoo>

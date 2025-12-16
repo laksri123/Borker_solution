@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="brokerage_record_view_form" model="ir.ui.view">
+        <field name="name">brokerage.record.view.form</field>
+        <field name="model">brokerage.record</field>
+        <field name="arch" type="xml">
+            <form string="Brokerage">
+                <header>
+                    <button name="action_mark_as_paid" string="Mark as Paid" type="object" class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['paid', 'cancelled']"/>
+                    <button name="action_reset_to_pending" string="Reset to Pending" type="object" invisible="state not in ['paid', 'cancelled']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="opportunity_id" readonly="1" force_save = "1" help="Name Of The Buyer"/>
+                            <field name="deal_id" readonly="1" force_save = "1" help = 'The Brokerage Is Linked With Which Deal'/>
+                            <field name="company_name"  readonly="1" force_save = "1" help = 'Name Of The Company '/>
+                            <field name="company_id"  invisible="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="due_date" help = 'Last Date Of The Brokerage For Record'/>
+                            <field name="paid_date" readonly="1" force_save = "1" help = 'Total Brokerage Paid Date '/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Financials">
+                             <field name="total_brokerage" readonly="1" force_save = "1" help="Total Brokerage Of The Listing And Enquiry "/>
+                             <field name="total_brokerage_received" help = 'Total Brokerage We Recive Yet (It Compute Through Installment )'/>
+                             <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+
+                       <page string="Installments">
+                            <field name="installment_ids">
+                                <list editable="bottom">
+                                   <field name="company_id" force_save="1"/>
+                                    <field name="payment_date" help="The Payment Date "/>
+                                    <field name="amount_received" help="Amount Recived At The Payment Date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="System Information">
+                            <group>
+                                <group>
+                                    <field name="create_uid" string="Created By" readonly="1" help="Who Created The Record"/>
+                                    <field name="create_date" string="Created On" readonly="1" help = 'Date Of Creation The Object '/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Last Modified By" readonly="1" help="Who Update The Record "/>
+                                    <field name="write_date" string="Last Modified On" readonly="1" help = 'Who Update The Object'/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+               <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="brokerage_record_view_list" model="ir.ui.view">
+        <field name="name">brokerage.record.view.list</field>
+        <field name="model">brokerage.record</field>
+        <field name="arch" type="xml">
+            <list string="Brokerage Records">
+                <field name="name"/>
+                <field name="opportunity_id"/>
+                <field name="user_id"/>
+                <field name="due_date"/>
+                <field name="total_brokerage"/>
+                <field name="total_brokerage_received"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="brokerage_record_view_kanban" model="ir.ui.view">
+        <field name="name">brokerage.record.view.kanban</field>
+        <field name="model">brokerage.record</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    decoration-success="state == 'paid'"
+                    decoration-danger="state == 'cancelled'"
+                    decoration-warning="state == 'pending'">
+                
+                <field name="state"/>
+                <field name="total_brokerage"/>
+                <field name="total_brokerage_received"/>
+                <field name="currency_id"/>
+                <field name="due_date"/>
+                <field name="user_id"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div t-att-class="'oe_kanban_global_click oe_semantic_html_override oe_kanban_card_' + record.state.raw_value">
+                            
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_body">
+                                    <strong class="o_kanban_record_title">
+                                    <h2>
+                                        <field name="name"/>
+                                    </h2>
+                                    </strong>
+                                    
+                                    <div class="text-muted">
+                                        Deal: <strong><field name="deal_id"/></strong>
+                                    </div>
+                                    
+                                    <div class="mt-2">
+                                        Total: <strong><field name="total_brokerage" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                                    </div>
+                                    <div class="mt-2">
+                                        Received: <strong><field name="total_brokerage_received" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                                    </div>
+
+                                    <t t-if="record.due_date.raw_value and record.state.raw_value == 'pending'">
+                                        <div t-att-class="record.due_date.raw_value &lt; (new Date()).toISOString().slice(0, 10) ? 'text-danger o_text_highlight' : 'o_kanban_record_subtitle'">
+                                            <i class="fa fa-calendar-times-o"/> Due: <field name="due_date"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_brokerage_record" model="ir.actions.act_window">
+        <field name="name">Brokerage</field>
+        <field name="res_model">brokerage.record</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new brokerage record.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem
+        id="menu_brokerage"
+        name="Brokerage"
+        action="action_brokerage_record"
+        parent="menu_property_root"
+        sequence="9"/>
+
+
+</odoo>

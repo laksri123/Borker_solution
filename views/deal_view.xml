@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="real_estate_deal_view_form" model="ir.ui.view">
+        <field name="name">real.estate.deal.view.form</field>
+        <field name="model">real.estate.deal</field>
+        <field name="arch" type="xml">
+            <form string="Deal">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="new,fund_ready,noc_applied,noc_issued,deal_closed"/>
+                    <button name ="acton_deal_close" string="Close Deal" type="object" class="oe_highlight" invisible = "state  == 'deal_closed'"/>
+                </header>
+                <sheet>
+
+                    <div name="button_box" position="inside">
+                        <button name="action_view_brokerage"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-bank"
+                                help="This Crete The Link Of Brokerage At The Deal"
+                                invisible="brokerage_count == 0">
+                            <field name="brokerage_count" widget="statinfo" string="Brokerage"/>
+                        </button>
+
+                        <button name="action_view_commission"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-percent"
+                                help="This Create The Link To Commisiion At The Deal "
+                                invisible="commission_count == 0">
+                            <field name="commission_count" widget="statinfo" string="Commissions"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" help = 'Sequence'/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="listing_opportunity_id" readonly="1" force_save = "1" help="This Feld is Link To Seller"/>
+                            <field name="enquiry_opportunity_id" readonly="1" force_save = "1" help="This Field Is Link To Buyer"/>
+                            <field name="offer_id" readonly="1" force_save = "1" help="This Field Is Link To Offer "/>
+                        </group>
+                        <group>
+                            <field name="user_id" readonly="1" force_save = "1"/>
+                            <field name="submission_date" readonly="1" force_save = "1" help="This is submission Date"/>
+                            <field name="move_in_date" readonly="1" force_save = "1" help="This is move_in_date"/>
+                            <field name="company_id" invisible="1" force_save = "1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Property Information">
+                            <group>
+                                <group>
+                                    <field name="property_name" readonly="1" force_save="1"/>
+                                    <field name="project_tower" readonly="1" force_save="1"/>
+                                    <field name="bathrooms" readonly="1" force_save="1"/>
+                                    <field name="bedrooms" readonly="1" force_save="1"/>
+                                    <field name="listing_price" readonly="1" force_save="1"/>
+                                    <field name="currency_id" invisible="1" readonly="1" force_save="1"/>
+                                </group>
+                                <group>
+                                    <field name="property_type" readonly="1" force_save="1"/>
+                                    <field name="source_type" readonly="1" force_save="1"/>
+                                    <field name="expected_completion_date" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+                            <group string="Address" invisible ="1">
+                                <field name="address" nolabel="1" readonly="1" force_save="1"/>
+                            </group>
+                        </page>
+                        <page string="Brokerage &amp; Agent Commissions">
+                            <group>
+                                <group string="Brokerage Information">
+                                    <field name="brokerage_commission_listing_percent" readonly="1" force_save="1" />
+                                    <field name="brokerage_commission_listing_amount" readonly="1" force_save="1"/>
+                                    <field name="brokerage_commission_enquiry_percent"  readonly="1" force_save="1" />
+                                    <field name="brokerage_commission_enquiry_amount" readonly="1" force_save="1"/>
+                                </group>
+                                <group string="Agent Commission Information">
+                                    <field name="agent_commission_listing_percent"  readonly="1" force_save="1"/>
+                                    <field name="agent_commission_listing_amount" readonly="1" force_save="1"/>
+                                    <field name="agent_commission_enquiry_percent"  readonly="1" force_save="1" />
+                                    <field name="agent_commission_enquiry_amount" readonly="1" force_save="1" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="System Information">
+                            <group>
+                                <group>
+                                    <field name="create_uid" string="Created By" readonly="1" help="Who Created The Record"/>
+                                    <field name="create_date" string="Created On" readonly="1" help = 'Date Of Creation The Object '/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Last Modified By" readonly="1" help="Who Update The Record "/>
+                                    <field name="write_date" string="Last Modified On" readonly="1" help = 'Who Update The Object'/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+               <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="real_estate_deal_view_list" model="ir.ui.view">
+        <field name="name">real.estate.deal.view.list</field>
+        <field name="model">real.estate.deal</field>
+        <field name="arch" type="xml">
+            <list string="Deals">
+                <field name="name"/>
+                <field name="listing_opportunity_id"/>
+                <field name="enquiry_opportunity_id"/>
+                <field name="submission_date"/>
+                <field name="listing_price"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="real_estate_deal_view_kanban" model="ir.ui.view">
+        <field name="name">real.estate.deal.view.kanban</field>
+        <field name="model">real.estate.deal</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    decoration-success="state == 'deal_closed'">
+                
+                <field name="state"/>
+                <field name="listing_price"/>
+                <field name="currency_id"/>
+                <field name="move_in_date"/>
+                <field name="user_id"/>
+                <field name="expected_completion_date"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div t-att-class="'oe_kanban_global_click oe_semantic_html_override oe_kanban_card_' + record.state.raw_value">
+                            
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_body">
+                                    <strong class="o_kanban_record_title">
+                                    <h2>
+                                        <field name="name"/>
+                                    </h2>
+                                    </strong>
+                                    
+                                    <div class="mt-2">
+                                        Price: <strong><field name="listing_price" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                                    </div>
+                                    
+                                    <div class="text-muted">
+                                        <strong>Listing: </strong><field name="listing_opportunity_id"/>
+                                    </div>
+                                    <div class="text-muted">
+                                      <strong>  Enquiry:</strong> <field name="enquiry_opportunity_id"/>
+                                    </div>
+
+                                    <t t-if="record.move_in_date.raw_value">
+                                        <div class="o_kanban_record_subtitle">
+                                            <i class="fa fa-calendar"/> Move-in: <field name="move_in_date"/>
+                                        </div>
+                                    </t>
+                                    <t t-if="record.expected_completion_date.raw_value">
+                                        <div class="o_kanban_record_subtitle">
+                                            <i class="fa fa-clock-o"/> Completion: <field name="expected_completion_date"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_real_estate_deal" model="ir.actions.act_window">
+        <field name="name">Deals</field>
+        <field name="res_model">real.estate.deal</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+<menuitem
+        id="menu_real_estate_deal"
+        name="Deals"
+        action="action_real_estate_deal"
+        parent="menu_property_root"
+        sequence="8"/>
+</odoo>

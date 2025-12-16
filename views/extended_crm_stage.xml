@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_stage_form_inherit_lead_type" model="ir.ui.view">
+        <field name="name">crm.stage.form.inherit.lead.type</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="lead_type" widget="radio" options="{'horizontal': true}"
+                       groups="real_estate_broker_solutions.group_broker_user"/>
+                <field name="company_ids" force_save="1" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_kanban_inherit_filter_stages" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.inherit.filter.stages</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="domain">
+                    ['|', ('lead_type', '=', lead_type), ('lead_type', '=', 'both')]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_tree_inherit_filter_stages" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit.filter.stages</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="domain">
+                  [ ('company_ids', 'in', company_id),
+                    '|', ('lead_type', '=', lead_type), ('lead_type', '=', 'both')]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

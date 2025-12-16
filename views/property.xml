@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_property_property_tree_view" model="ir.ui.view">
+        <field name="name">property.property.tree</field>
+        <field name="model">property.property</field>
+        <field name="arch" type="xml">
+            <list string="Property">
+                <field name="property_reference_no"/>
+                <field name="property_name"/>
+                <field name="property_type"/>
+                <field name="property_category"/>
+                <field name="unit_number"/>
+                <field name="rera_reg_no"/>
+                <field name="trakheesi_no"/>
+                <field name="amenities" widget="many2many_tags"/>
+                <field name="views" widget="many2many_tags"/>
+                <field name="furnished_condition"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_property_form_view" model="ir.ui.view">
+        <field name="name">property.property.form</field>
+        <field name="model">property.property</field>
+        <field name="arch" type="xml">
+            <form string="Property Listing">
+                <header>
+                    <field name="property_stage" widget="statusbar" options="{'clickable': '1'}"/>
+                    <button name="action_print_property_brochure"
+                            type="object"
+                            string="Print Brochure"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <!-- Existing Listing Leads button -->
+                        <button name="action_open_listing_leads"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="listing_lead_count" string="Listing Leads" widget="statinfo"/>
+                        </button>
+
+                        <!-- New Enquiry Leads button -->
+                        <button name="action_open_enquiry_leads"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-question-circle">
+                            <field name="enquiry_lead_count" string="Enquiry Leads" widget="statinfo"/>
+                        </button>
+
+                        
+
+                         <button name="action_open_listing_opp"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="listing_opp_count" string="Listing Opportunity" widget="statinfo"/>
+                        </button>
+
+                        <!-- New Enquiry Leads button -->
+                        <button name="action_open_enquiry_opp"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-question-circle">
+                            <field name="enquiry_opp_count" string="Enquiry Opportunity" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title" colspan="4">
+                        <h1>
+                            <field name="property_reference_no" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <separator string="Classification"/>
+                            <field name="property_name"/>
+                            <field name="property_type"/>
+                            <field name="property_sub_type"/>
+                            <field name="property_category"/>
+                            <field name="property_group"/>
+                            <field name="company_id" invisible="1"/>
+
+                            <separator string="Physical Attributes"/>
+                            <label for="build_up_area"/>
+                            <div class="o_row">
+                                <field name="build_up_area"/>
+                                <field name="builtup_area_unit" nolabel="1"/>
+
+                            </div>
+                            <!-- <field name="plot_size"/> -->
+                            <field name="building_age"/>
+                            <field name="starting_price"/>
+                        </group>
+
+                        <group>
+                            <separator string="Structure Details"/>
+                            <field name="unit_number"/>
+                            <field name="property_tower"/>
+                            <field name="year_built"/>
+                            <field name="shared"/>
+
+                            <separator string="Timeline &amp; Status"/>
+                            <field name="completion_status"/>
+                            <field name="completion_date"
+                                invisible="completion_status == 'completed'"/>
+                            <field name="launch_date"/>
+                            <field name="possession_date"/>
+                        </group>
+                    </group>
+                    <!-- <group>
+                        <group>
+                            <field name="property_name"/>
+                            <field name="property_type"/>
+                            <field name="property_sub_type"/>
+                            <field name="property_category"/>
+                            <field name="property_group"/>
+                            <field name="property_tower"/>
+                            <field name="building_age"/>
+                            <field name="build_up_area"/>
+                            <field name="builtup_area_unit"/>
+                        </group>
+                        <group>
+                            <field name="unit_number"/>
+                            <field name="plot_size"/>
+                            <field name="completion_status"/>
+                            <field name="completion_date" invisible="completion_status == 'completed'"/>
+                            <field name="launch_date"/>
+                            <field name="possession_date"/>
+                            <field name="year_built"/>
+                            <field name="shared"/>
+                        </group>
+                    </group> -->
+
+                    <notebook>
+                        <page name="description_sale" string="Description">
+                                <field name="description_sale" nolabel="1"/>
+                        </page>
+                        <!-- Address Tab -->
+                        <page string="Address">
+                            <group string="Property Address Details">
+                                <group>
+                                    <field name="street_number"/>
+                                    <field name="street_name"/>
+                                    <field name="city"/>
+                                    <field name="state"/>
+                                    <field name="full_address" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="country"/>
+                                    <field name="postal_code"/>
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                </group>
+                            </group>
+                            <group string="Community Breakdown">
+                                <group>
+                                    <field name="community" widget="many2one_tags"/>
+                                    <field name="community_1" widget="many2one_tags"/>
+                                    <field name="community_2" widget="many2one_tags"/>
+                                    <field name="community_3" widget="many2one_tags"/>
+                                </group>
+                                <group>
+                                    <field name="community_4" widget="many2one_tags"/>
+                                    <field name="community_5" widget="many2one_tags"/>
+                                    <field name="sub_community" widget="many2one_tags"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Details Tab -->
+                        <page string="Property Details">
+                            <group string="Rooms and counts">
+                                <group>
+                                    <field name="bedrooms"/>
+                                    <field name="bathrooms"/>
+                                    <field name="lounges"/>
+                                    <field name="dining_rooms"/>
+                                    <field name="kitchens"/>
+                                    <field name="store_room"/>
+                                    <field name="laundry"/>
+                                    <field name="study"/>
+                                    <field name="domestic_accommodation"/>
+                                </group>
+                                <group>
+                                    <field name="security"/>
+                                    <field name="balcony"/>
+                                    <field name="carports"/>
+                                    <field name="garages"/>
+                                    <field name="parking"/>
+                                    <field name="parking_type_ids" widget="many2many_tags"/>
+                                    <field name="patios"/>
+                                    <field name="pools"/>
+                                    <field name="reception"/>
+                                    <field name="rooms"/>
+                                </group>
+                            </group>
+                            <group string="Floor Details">
+                                <field name="no_of_floors"/>
+                                <field name="floor_height"/>
+                                <field name="floor_plan_urls"/>
+                            </group>
+                        </page>
+
+                        <!-- Financials -->
+                        <!-- <page string="Financials">
+                            <group>
+                                <field name="starting_price"/>
+                                <field name="min_price"/>
+                                <field name="max_price"/>
+                                <field name="transaction_value"/>
+                                <field name="currency_id" />
+                            </group>
+                            <group>
+                                <field name="procedure_type"/>
+                                <field name="escrow_details"/>
+                            </group>
+                        </page> -->
+
+                        <!-- Compliance -->
+                        <page string="Compliance">
+                            <group>
+                                <field name="rera_registered"/>
+                                <field name="rera_reg_no"/>
+                                <field name="trakheesi_no"/>
+                                <field name="title_deed_no"/>
+                                <field name="old_crm_property_permit"/>
+                            </group>
+                        </page>
+
+                        <!-- External Portals -->
+                        <page string="External Portals">
+                            <group>
+                                <field name="external_portal_status"/>
+                                <field name="external_portals" widget="many2many_tags"/>
+                                <field name="external_portal_ref_id"/>
+                                <field name="external_portal_last_synced"/>
+                                <field name="external_portal_error_msg"/>
+                            </group>
+                        </page>
+
+                        <!-- Floor / Building -->
+                        <page string="Nearest Connectivity">
+                            <group>
+                                <field name="nearest_landmark"/>
+                                <field name="nearest_mall"/>
+                                <field name="nearest_metro"/>
+                                <field name="proximity"/>
+                            </group>
+                        </page>
+
+                   <page string="Images and Videos">
+                        <field name="property_image_ids">
+                            <kanban class="o_kanban_mobile">
+                                <field name="id"/>
+                                <field name="name"/>
+                                <field name="image"/>
+                                <field name="description"/>
+                                <field name="company_id" invisible="1" force_save="1"/>
+
+
+                                <templates>
+                                    <t t-name="card">
+                                        <div class="o_kanban_record o_kanban_card shadow-sm"
+                                            style="border-radius:12px; overflow:hidden; background:white; border:1px solid #ddd;">
+
+                                            <div style="text-align:center; background:#f8f8f8; padding:10px;">
+                                                <field name="image" widget="image"
+                                                    class="o_kanban_image"
+                                                    style="height:160px; width:auto; border-radius:8px; object-fit:cover;"
+                                                    options="{'zoom': true}"/> </div>
+
+                                            <div style="padding:10px; text-align:center;">
+                                                <strong style="font-size:14px; color:#2c3e50;">
+                                                    <field name="name"/>
+                                                </strong>
+                                                <div style="margin-top:6px; font-size:12px; color:#6c757d;">
+                                                    <field name="description"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+
+                            <form>
+                                <sheet>
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="description"/>
+                                        </group>
+                                        <group>
+                                            <field name="image" widget="image"
+                                                class="oe_kanban_image"
+                                                options="{'zoom': true}"
+                                                style="height:150px; width:auto; border-radius:8px;"/>
+                                        </group>
+                                    </group>
+                                </sheet>
+                            </form>
+                        </field>
+                    </page>
+
+
+                        <page string="Amenities and views">
+                            <group>
+                                <field name="amenities" widget="many2many_tags"/>
+                                <field name="views" widget="many2many_tags"/>
+                                <field name="furnished_condition"/>
+                                <field name="pets_allowed"/>
+                            </group>
+                        </page>
+                         <page string="System Information">
+                            <group>
+                                <group>
+                                    <field name="create_uid" string="Created By" readonly="1"/>
+                                    <field name="create_date" string="Created On" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Last Modified By" readonly="1"/>
+                                    <field name="write_date" string="Last Modified On" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="real_estate_broker_solutions.property_property_action" model="ir.actions.act_window">
+        <field name="name">Property</field>
+        <field name="res_model">property.property</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new Property record.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Property"
+              id="real_estate_broker_solutions.menu_property_property"
+              sequence="2"
+              parent="real_estate_broker_solutions.menu_property_root"
+              action="real_estate_broker_solutions.property_property_action"
+    />
+
+</odoo>

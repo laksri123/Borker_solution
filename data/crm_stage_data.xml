@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- CRM Pipeline Stages -->
+<!--    <record id="stage_new" model="crm.stage">-->
+<!--        <field name="name">New</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+ <record id="stage_agent_nurturing" model="crm.stage">
+    <field name="name">Agent Nurturing</field>
+    <field name="sequence">2</field>
+ </record>
+
+    <record id="stage_qualified" model="crm.stage">
+        <field name="name">Qualified</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="stage_viewing_meeting" model="crm.stage">
+        <field name="name">Viewing/Meeting</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="stage_proposition" model="crm.stage">
+        <field name="name">Proposition</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="stage_customer_interested" model="crm.stage">
+        <field name="name">Customer / Interested</field>
+        <field name="sequence">6</field>
+    </record>
+
+    <record id="stage_prospect_listing" model="crm.stage">
+        <field name="name">Prospect Listing</field>
+        <field name="sequence">7</field>
+    </record>
+
+    <record id="stage_pocket_listing" model="crm.stage">
+        <field name="name">Pocket Listing</field>
+        <field name="sequence">8</field>
+    </record>
+
+    <record id="stage_pending" model="crm.stage">
+        <field name="name">Pending</field>
+        <field name="sequence">9</field>
+    </record>
+
+    <record id="stage_live" model="crm.stage">
+        <field name="name">Live</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="stage_offered" model="crm.stage">
+        <field name="name">Offered</field>
+        <field name="sequence">11</field>
+    </record>
+
+    <record id="stage_offer_accepted" model="crm.stage">
+        <field name="name">Offer Accepted</field>
+        <field name="sequence">12</field>
+    </record>
+
+    <record id="stage_conveyancing" model="crm.stage">
+        <field name="name">Conveyancing</field>
+        <field name="sequence">13</field>
+    </record>
+
+    <record id="stage_deal_created" model="crm.stage">
+        <field name="name">Deal Created</field>
+        <field name="sequence">14</field>
+    </record>
+
+    <record id="stage_transferred" model="crm.stage">
+        <field name="name">Transferred</field>
+        <field name="sequence">15</field>
+    </record>
+
+    <record id="stage_won" model="crm.stage">
+        <field name="name">Won</field>
+        <field name="sequence">16</field>
+        <field name="is_won">True</field>
+    </record>
+
+</odoo>

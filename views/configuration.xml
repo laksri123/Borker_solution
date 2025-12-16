@@ -1,0 +1,303 @@
+ <odoo>
+     <!-- Property Amenity -->
+    <record id="view_property_amenity_tree" model="ir.ui.view">
+        <field name="name">property.amenity.tree</field>
+        <field name="model">property.amenity</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_amenity_form" model="ir.ui.view">
+        <field name="name">property.amenity.form</field>
+        <field name="model">property.amenity</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_property_amenity" model="ir.actions.act_window">
+        <field name="name">Property Amenities</field>
+        <field name="res_model">property.amenity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_property_amenity"
+              name="Property Amenities"
+              parent="menu_real_estate_configuration"
+              action="action_property_amenity"
+              sequence="1"/>
+
+     <!-- Parking Type -->
+    <record id="view_parking_type_tree" model="ir.ui.view">
+        <field name="name">parking.type.tree</field>
+        <field name="model">parking.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_parking_type_form" model="ir.ui.view">
+        <field name="name">parking.type.form</field>
+        <field name="model">parking.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_parking_type" model="ir.actions.act_window">
+        <field name="name">Parking Type</field>
+        <field name="res_model">parking.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_parking_type"
+              name="Parking Type"
+              parent="menu_real_estate_configuration"
+              action="action_parking_type"
+              sequence="1"/>
+
+      <!-- Property Views -->
+    <record id="view_property_view_tree" model="ir.ui.view">
+        <field name="name">property.view.tree</field>
+        <field name="model">property.view</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_view_form" model="ir.ui.view">
+        <field name="name">property.view.form</field>
+        <field name="model">property.view</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_property_view" model="ir.actions.act_window">
+        <field name="name">Property Views</field>
+        <field name="res_model">property.view</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_property_view"
+              name="Property View"
+              parent="menu_real_estate_configuration"
+              action="action_property_view"
+              sequence="1"/>
+
+
+     <!-- Property Community -->
+    <record id="view_property_community_tree" model="ir.ui.view">
+        <field name="name">property.community.tree</field>
+        <field name="model">property.community</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_community_form" model="ir.ui.view">
+        <field name="name">property.community.form</field>
+        <field name="model">property.community</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_property_community" model="ir.actions.act_window">
+        <field name="name">Property Communities</field>
+        <field name="res_model">property.community</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_property_community"
+              name="Property Communities"
+              parent="menu_real_estate_configuration"
+              action="action_property_community"
+              sequence="2"/>
+
+
+     <!-- Property Bedroom Type -->
+    <record id="view_property_bedroom_type_tree" model="ir.ui.view">
+        <field name="name">property.bedroom_type.tree</field>
+        <field name="model">property.bedroom_type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_bedroom_type_form" model="ir.ui.view">
+        <field name="name">property.bedroom_type.form</field>
+        <field name="model">property.bedroom_type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_property_bedroom_type" model="ir.actions.act_window">
+        <field name="name">Bedroom Types</field>
+        <field name="res_model">property.bedroom_type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_property_bedroom_type" name="Bedroom Types"
+              parent="menu_real_estate_configuration"
+              action="action_property_bedroom_type" sequence="3"/>
+
+
+     <!-- Property Lifestyle -->
+    <record id="view_property_lifestyle_tree" model="ir.ui.view">
+        <field name="name">property.lifestyle.tree</field>
+        <field name="model">property.lifestyle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_property_lifestyle_form" model="ir.ui.view">
+        <field name="name">property.lifestyle.form</field>
+        <field name="model">property.lifestyle</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_property_lifestyle" model="ir.actions.act_window">
+        <field name="name">Lifestyle Preferences</field>
+        <field name="res_model">property.lifestyle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_property_lifestyle" name="Lifestyle Preferences"
+              parent="menu_real_estate_configuration"
+              action="action_property_lifestyle" sequence="4"/>
+
+
+     <!-- Purpose of Buying -->
+    <record id="view_purpose_buying_tree" model="ir.ui.view">
+        <field name="name">purpose.buying.tree</field>
+        <field name="model">purpose.buying</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_purpose_buying_form" model="ir.ui.view">
+        <field name="name">purpose.buying.form</field>
+        <field name="model">purpose.buying</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_purpose_buying" model="ir.actions.act_window">
+        <field name="name">Purpose of Buying</field>
+        <field name="res_model">purpose.buying</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_purpose_buying" name="Purpose of Buying"
+              parent="menu_real_estate_configuration"
+              action="action_purpose_buying" sequence="5"/>
+
+      <!-- Listing language preference -->
+    <record id="view_language_conf_tree" model="ir.ui.view">
+        <field name="name">language.conf.tree</field>
+        <field name="model">language.conf</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_language_conf_form" model="ir.ui.view">
+        <field name="name">language.conf.form</field>
+        <field name="model">language.conf</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                          <field name="company_id"  invisible="1" force_save="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_language_conf" model="ir.actions.act_window">
+        <field name="name">Language</field>
+        <field name="res_model">language.conf</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_language_conf" name="Language Preferences"
+              parent="menu_real_estate_configuration"
+              action="action_language_conf" sequence="6"/>
+ </odoo>

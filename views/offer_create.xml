@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="offer_create_view_form" model="ir.ui.view">
+        <field name="name">offer.create.view.form</field>
+        <field name="model">offer.create</field>
+        <field name="arch" type="xml">
+            <form string="Offer" create="0">
+                <header>
+                    <button name="action_send_offer" string="Send Offer" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve_offer" string="Approve" type="object" class="oe_highlight" invisible="state != 'sent'"/>
+                    <button name="action_reject_offer" string="Reject" type="object" invisible="state != 'sent'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,approved"/>
+                    <button name="action_create_deal" 
+                            string="Create Deal" 
+                            type="object" 
+                            class="oe_highlight"
+                            help="This is To Create the Deal"
+                             invisible = "state not in ['approved']"/>
+                </header>
+                <sheet>
+                      <div class="oe_button_box" name="button_box">
+                        <button name="action_view_opportunity" type="object" class="oe_stat_button" icon="fa-star" string="View Opportunity" help = 'This is To Link With Buyer '>
+                            <field name="opportunity_id" widget="statinfo" string="Opportunity"/>
+                        </button>
+                        <button name="action_view_deals"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-handshake-o"
+                        help="This Link To The Deals"
+                        invisible="deal_count == 0">
+                    <field name="deal_count" widget="statinfo" string="Deals"/>
+                </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" help="Sequence"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="offer_details" string="Offer Details">
+                            <field name="opportunity_id" readonly = "1" force_save = "1" help="This is Buyer Deatils"/>
+                            <field name = "seller_id" readonly="1" force_save = "1" help="This is Seller Details"/>
+                            <field name="property_id" help="Name Of The Property"></field>
+                            <field name="deal_type" readonly="1" force_save = "1" help="Deal Type"/>
+                            <field name="offer_date" readonly="1" force_save = "1" help="Offer Date"/>
+                            <field name="offer_agreedate" help="Offer Aggrement Date"/>
+                            <field name="offer_enddate" help="Offer End date "/>
+                            <field name="company_id" invisible="1" force_save="1"/>
+
+                        </group>
+                        <group name="financial_info" string="Financials">
+                            <field name="offer_amount" readonly="1" force_save = "1" help="Offer Amount Come From Listing "/>
+                            <field name="final_offer_amount" help ='This is Final Offer Amount '/>
+                            <field name="brokerage_percent" help="This is Brokerage Percent Come From Opportunity"/>
+                            <field name="brokerage_amount" help="Brokerage Amount Based On Brokergae Percent"/>
+                            <field name="net_value" help="This is Net Value After The Deduction Of The Brokerage Amount From Final Offer Amount"/>
+                            <field name="dld_fees_percent" help="DLD Fees Percent"/>
+                            <field name="dld_fees" help="Dld Fees Compute On Percentage"/>
+                            <field name="noc_fees" help="This si NOC Fees"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                    <page name="upload_kyc_documnet" string="Upload Kyc Document">
+                           <field name="kyc_document_uploade"/>
+                        </page>
+                       
+                        <page name="required_information" string="Required Information">
+                            <group>
+                                <group>
+                                    <field name="is_approved"/>
+                                    <field name="kyc_document_uploaded"/>
+                                </group>
+                                <group >
+                                    <field name="offer_sent"/>
+                                   <field name="is_deal_created"/>
+                                </group>
+                                
+                            </group>
+                        </page>
+                        
+                         <page name="notes_page" string="Notes">
+                           <field name="notes"/>
+                        </page>
+                         <page string="System Information">
+                              <group>
+                                <group>
+                                    <field name="create_uid" string="Created By" readonly="1" help="Who Created The Record"/>
+                                    <field name="create_date" string="Created On" readonly="1" help = 'Date Of Creation The Object '/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Last Modified By" readonly="1" help="Who Update The Record "/>
+                                    <field name="write_date" string="Last Modified On" readonly="1" help = 'Who Update The Object'/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                 <chatter/>
+                 <footer>
+                     <button name="action_send_offer" string="Save" type="object" class="oe_highlight"/>
+                 </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="offer_create_view_list" model="ir.ui.view">
+        <field name="name">offer.create.view.list</field>
+        <field name="model">offer.create</field>
+        <field name="arch" type="xml">
+            <list string="Offers">
+                <field name="name"/>
+                <field name="opportunity_id"/>
+                <field name="offer_date"/>
+                <field name="offer_amount" sum="Total Amount"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="offer_create_view_kanban" model="ir.ui.view">
+        <field name="name">offer.create.view.kanban</field>
+        <field name="model">offer.create</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    decoration-success="state == 'approved'"
+                    decoration-info="state == 'sent'"
+                    quick_create="false">
+                
+                <field name="state"/>
+                <field name="offer_amount"/>
+                <field name="final_offer_amount"/>
+                <field name="offer_enddate"/>
+                <field name="currency_id"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div t-att-class="'oe_kanban_global_click oe_semantic_html_override oe_kanban_card_' + record.state.raw_value">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_body">
+                                    <div class="o_kanban_tags_section oe_kanban_partner_image"/>
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <h2>
+                                              <field name="name"/>
+                                            </h2>
+                                        </strong>
+                                    </div>
+
+                                    <div class="text-muted">
+
+                                       <strong> Opportunity: </strong> <field name="opportunity_id"/>
+                                    </div>
+                                    <div class="mt-2">
+                                        Amount: <strong><field name="final_offer_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                                    </div>
+                                    <t t-if="record.offer_enddate.raw_value">
+                                        <div t-att-class="record.offer_enddate.raw_value &lt; (new Date()).toISOString().slice(0, 10) ? 'text-danger o_text_highlight' : 'o_kanban_record_subtitle'">
+                                            <i class="fa fa-calendar-times-o"/> Expires: <field name="offer_enddate"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="seller_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_offer_create" model="ir.actions.act_window">
+        <field name="name">Offers</field>
+        <field name="res_model">offer.create</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new offer to get started.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_offer_create"
+        name="Offers"
+        action="action_offer_create"
+        parent="menu_property_root"
+        sequence="7"/>
+
+</odoo>

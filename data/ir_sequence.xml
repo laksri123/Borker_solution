@@ -1,0 +1,86 @@
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_lead_no" model="ir.sequence">
+            <field name="name">Lead Number</field>
+            <field name="code">lead.no</field>
+            <field name="prefix">LEAD-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_opp_no" model="ir.sequence">
+            <field name="name">Opportunity Number</field>
+            <field name="code">opportunity.no</field>
+            <field name="prefix">OPP-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+
+        <record id="seq_property_reference_no" model="ir.sequence">
+            <field name="name">Project Reference No Sequence</field>
+            <field name="code">property.no</field>
+            <field name="prefix">PROP/</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_offer_create" model="ir.sequence">
+            <field name="name">Offer Sequence</field>
+            <field name="code">offer.create.sequence</field>
+            <field name="prefix">OFF/</field>
+            <field name="padding">5</field>
+        </record>
+
+            <record id="seq_real_estate_deal" model="ir.sequence">
+            <field name="name">Real Estate Deal Sequence</field>
+            <field name="code">real.estate.deal.sequence</field>
+            <field name="prefix">DEAL/</field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="seq_government_id" model="ir.sequence">
+            <field name="name">Government ID Sequence</field>
+            <field name="code">government.id.sequence</field>
+            <field name="prefix">KYC-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <record id="seq_risk_id" model="ir.sequence">
+            <field name="name">Risk ID Sequence</field>
+            <field name="code">risk.id.sequence</field>
+            <field name="prefix">RSK-</field>
+            <field name="padding">4</field>
+        </record>
+
+
+        <record id="seq_brokerage_record" model="ir.sequence">
+            <field name="name">Brokerage Record Sequence</field>
+            <field name="code">brokerage.record.sequence</field>
+            <field name="prefix">BRKG-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_commission_log" model="ir.sequence">
+            <field name="name">Commission Log Sequence</field>
+            <field name="code">commission.log.sequence</field>
+            <field name="prefix">CML-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_lead_document_attachment" model="ir.sequence">
+            <field name="name">Lead Document Sequence</field>
+            <field name="code">lead.document.attachment.sequence</field>
+            <field name="prefix">FRM-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

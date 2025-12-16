@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="commission_log_view_form" model="ir.ui.view">
+        <field name="name">commission.log.view.form</field>
+        <field name="model">commission.log</field>
+        <field name="arch" type="xml">
+            <form string="Commission Log">
+                <header>
+                    <button name="action_mark_as_paid" string="Mark as Paid" type="object" class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ['paid', 'cancelled']"/>
+                    <button name="action_reset_to_pending" string="Reset to Pending" type="object" invisible="state not in ['paid', 'cancelled']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="opportunity_id" readonly="1" force_save = "1" help="This is Buyer Name "/>
+                            <field name="deal_id" readonly="1" force_save = "1" help="This Record Is Linked To Which Deal "/>
+                            <field name="agent_id" widget="many2one_avatar_user" readonly="1" force_save = "1" help="Name Of The Agent"/>
+                        </group>
+                        <group>
+                            <field name="due_date" help="Due Date "/>
+<!--                            <field name="month"/>-->
+                            <field name="paid_date" readonly="1" force_save = "1" help=" Paid Date"/>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    <group string="Financials">
+                        <field name="sold_amount" readonly="1" force_save = "1" help="Total Brokerage Of The Company For Both Listing And Enquiry"/>
+                        <field name="total_commission_amount" readonly="1" force_save = "1" help = "Total Agent Commisiion For Both Listing and Enquiry "/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="System Information">
+                            <group>
+                                <group>
+                                    <field name="create_uid" string="Created By" readonly="1" help="Who Created The Record"/>
+                                    <field name="create_date" string="Created On" readonly="1" help = 'Date Of Creation The Object '/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Last Modified By" readonly="1" help="Who Update The Record "/>
+                                    <field name="write_date" string="Last Modified On" readonly="1" help = 'Who Update The Object'/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+              <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="commission_log_view_list" model="ir.ui.view">
+        <field name="name">commission.log.view.list</field>
+        <field name="model">commission.log</field>
+        <field name="arch" type="xml">
+            <list string="Commission Logs">
+                <field name="name"/>
+                <field name="opportunity_id"/>
+                <field name="agent_id"/>
+                <field name="due_date"/>
+                <field name="sold_amount"/>
+                <field name="total_commission_amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="commission_log_view_kanban" model="ir.ui.view">
+        <field name="name">commission.log.view.kanban</field>
+        <field name="model">commission.log</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    decoration-success="state == 'paid'"
+                    decoration-danger="state == 'cancelled'"
+                    decoration-warning="state == 'pending'">
+                
+                <field name="state"/>
+                <field name="total_commission_amount"/>
+                <field name="currency_id"/>
+                <field name="due_date"/>
+                <field name="agent_id"/>
+                <field name="month"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div t-att-class="'oe_kanban_global_click oe_semantic_html_override oe_kanban_card_' + record.state.raw_value">
+                            
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_body">
+                                    <strong class="o_kanban_record_title">
+                                    <h2>
+                                        <field name="name"/>
+                                    </h2>
+                                    </strong>
+                                    
+                                    <div class="text-muted">
+                                        <strong>Deal:</strong> <field name="deal_id"/>
+                                    </div>
+                                    
+                                    <div class="mt-2">
+                                        Commission: <strong><field name="total_commission_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                                    </div>
+                                    <div class="text-muted">
+                                       <strong> Month:</strong> <field name="month"/>
+                                    </div>
+
+                                    <t t-if="record.due_date.raw_value and record.state.raw_value == 'pending'">
+                                        <div t-att-class="record.due_date.raw_value &lt; (new Date()).toISOString().slice(0, 10) ? 'text-danger o_text_highlight' : 'o_kanban_record_subtitle'">
+                                            <i class="fa fa-calendar-times-o"/> Due: <field name="due_date"/>
+                                        </div>
+                                    </t>
+                                    <t t-if="record.state.raw_value == 'paid'">
+                                        <div class="o_kanban_record_subtitle text-success">
+                                            <i class="fa fa-check"/> Paid on: <field name="paid_date"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="agent_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_commission_log" model="ir.actions.act_window">
+        <field name="name">Commission Logs</field>
+        <field name="res_model">commission.log</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new commission log.
+            </p>
+        </field>
+    </record>
+<menuitem
+        id="menu_commission_log"
+        name="Commission"
+        action="action_commission_log"
+        parent="menu_property_root"
+        sequence="10"/>
+
+</odoo>

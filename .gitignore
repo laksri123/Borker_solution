@@ -1,0 +1,5 @@
+# Python Bytecode Cache Directory
+__pycache__/
+
+# Optionally, also ignore .pyc files which can sometimes appear outside of __pycache__
+*.pyc

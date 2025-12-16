@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="government_id_view_list" model="ir.ui.view">
+        <field name="name">government.id.view.list</field>
+        <field name="model">government.id</field>
+        <field name="arch" type="xml">
+            <list string="KYC Documents">
+                <field name="name"/>
+                <field name="lead_id"/>
+                <field name="id_type"/>
+                <field name="expiry_date"/>
+                <field name="state" widget="badge" decoration-success="state in ['verified', 'completed']" decoration-warning="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="government_id_view_form" model="ir.ui.view">
+        <field name="name">government.id.view.form</field>
+        <field name="model">government.id</field>
+        <field name="arch" type="xml">
+            <form string="KYC Document">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="draft,pending,verified,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="id_type" widget="radio" options="{'horizontal': true}"/>
+                        
+                        <group>
+                            <field name="lead_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="issue_date" required="1"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="document_copy" filename="filename" widget="pdf_viewer" required="1"/>
+                        </group>
+                       
+                        <group invisible="id_type != 'passport'" string="Passport Details">
+                            <field name="passport_number" required="id_type == 'passport'"/>
+                            <field name="passport_issue_country" required="id_type == 'passport'"/>
+                        </group>
+                        
+                       <group invisible="id_type != 'emirated_id'" string="Emirates ID Details">
+                         <field name="name_as_per_emirates_id" required="id_type == 'emirated_id'"/>
+                         <field name="emirates_id_number" required="id_type == 'emirated_id'"/>
+                        </group>
+                        
+                        <group invisible="id_type != 'other'" string="Other ID Details">
+                            <field name="other_id_number" required="id_type == 'other'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="government_id_view_kanban" model="ir.ui.view">
+        <field name="name">government.id.view.kanban</field>
+        <field name="model">government.id</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    decoration-success="state == 'verified'"
+                    decoration-danger="state == 'rejected'"
+                    decoration-info="state == 'pending'"
+                    quick_create="false">
+                
+                <field name="state"/>
+                <field name="lead_id"/>
+                <field name="id_type"/>
+                <field name="expiry_date"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div t-att-class="'oe_kanban_global_click oe_semantic_html_override oe_kanban_card_' + record.state.raw_value">
+                           
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_body">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="text-muted">
+                                        Client: <field name="lead_id"/>
+                                    </div>
+                                    <div class="mt-2">
+                                        Type: <field name="id_type"/>
+                                    </div>
+                                    
+                                    <t t-if="record.expiry_date.raw_value">
+                                        <div t-att-class="record.expiry_date.raw_value &lt; (new Date()).toISOString().slice(0, 10) ? 'text-danger o_text_highlight' : 'o_kanban_record_subtitle'">
+                                            <i class="fa fa-calendar-times-o"/> Expires: <field name="expiry_date"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="oe_clear"/>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="state" widget="badge" 
+                                        decoration-success="state == 'verified'" 
+                                        decoration-danger="state == 'rejected'" 
+                                        decoration-warning="state == 'pending'"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+     <record id="action_government_id" model="ir.actions.act_window">
+        <field name="name">KYC Documents</field>
+        <field name="res_model">government.id</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No KYC documents found.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_government_id"
+        name="KYC"
+        action="action_government_id"
+        parent="menu_property_root"
+        sequence="5"/>
+
+</odoo>

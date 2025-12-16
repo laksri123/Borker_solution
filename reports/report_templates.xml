@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_property_brochure_assets" name="Property Brochure Assets">
+        <head>
+            <link rel="stylesheet" href="/real_estate_broker_solutions/static/src/css/brochure.css"/>
+        </head>
+    </template>
+
+    <template id="report_property_brochure_template">
+        <t t-call="web.html_container">
+            <t t-call="real_estate_broker_solutions.report_property_brochure_assets"/>
+
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+
+                    <!-- ================================
+                         PAGE 1
+                    ================================= -->
+                    <div class="page brochure-page">
+                        <div class="page-1">
+
+                            <!-- HARD-CODED TOP-LEFT LOGO -->
+                            <img src="/real_estate_broker_solutions/static/src/img/my_logo.jpg"
+                                 class="company-logo-left"
+                                 style="width:90px; height:auto;"/>
+
+                            <div class="text-center mb-4">
+                                <h1 class="logo"><t t-esc="o.property_name"/></h1>
+                                <h2 class="title">
+                                    <t t-esc="o.bedrooms or 2"/> bedroom
+                                    <t t-esc="o.bathrooms or 3"/> bathroom —
+                                    Full Marina Views
+                                </h2>
+                                <p class="address">
+                                    <t t-esc="o.unit_number or ''"/>,
+                                    <t t-esc="o.property_name or ''"/>,
+                                    <t t-esc="o.city or ''"/>
+                                </p>
+                            </div>
+
+                            <div class="hero mb-3">
+                                <t t-set="hero_record" t-value="o.property_image_ids[:1]"/>
+                                <t t-set="hero_img" t-value="hero_record and hero_record.image"/>
+                                <img t-if="hero_img"
+                                     t-att-src="'data:image/png;base64,' + hero_img.decode()"
+                                     class="img-fluid hero-img"/>
+                            </div>
+
+                            <div class="icon-bar d-flex justify-content-center mb-4">
+                                <div class="icon-item mr-5">
+                                    <i class="fa fa-bed"/> <span t-esc="o.bedrooms"/>
+                                </div>
+                                <div class="icon-item mr-5">
+                                    <i class="fa fa-bath"/> <span t-esc="o.bathrooms"/>
+                                </div>
+                                <div class="icon-item mr-5">
+                                    <i class="fa fa-expand"/> <span t-esc="o.built_up_area"/> sq. ft
+                                </div>
+                                <div class="icon-item">
+                                    <i class="fa fa-eye"/> Full Marina Views
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4 price-col">
+                                    <h3 class="price-title">Price</h3>
+                                    <p class="price-aed">AED <span t-esc="o.starting_price"/></p>
+                                    <p class="price-usd">$ 135,000</p>
+                                </div>
+
+                                <div class="col-8 desc-col">
+                                    <p class="description" t-esc="o.description_sale"></p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ================================
+                         GALLERY (page 2+)
+                    ================================= -->
+                    <t t-set="gallery" t-value="o.property_image_ids.filtered(lambda i: i.image)[1:]"/>
+
+                    <t t-foreach="gallery" t-as="img" t-foreach-index="idx">
+
+                        <div class="page-break"/>
+
+                        <div class="page brochure-page" style="position: relative; min-height: 100vh;">
+
+                         
+
+                            <!-- IMAGE -->
+                            <img t-att-src="'data:image/png;base64,' + img.image.decode()"
+                                 class="img-fluid"
+                                 style="max-height:380px; width:auto; object-fit:contain; margin:0 auto; display:block;"/>
+
+                            <!-- IMAGE DESCRIPTION -->
+                            <p class="description text-center mt-3"
+                               t-esc="img.description or ''"></p>
+
+                        </div>
+
+                    </t>
+
+                    <!-- ================================
+                         LAST PAGE FOOTER ONLY
+                    ================================= -->
+                    <div class="page-break"/>
+
+                    <div class="page brochure-page last-page">
+
+                        <!-- REMOVE COMPANY LOGO FROM TOP RIGHT -->
+
+                        <!-- FIXED FOOTER -->
+                        <div class="last-footer">
+
+                            <div class="row">
+                                <div class="col-6">
+
+                                    <p class="agent-name text-danger">
+                                        <strong><t t-esc="o.env.company.name"/></strong>
+                                    </p>
+
+                                    <p class="agent-phone">
+                                        <t t-esc="o.env.company.phone or ''"/>
+                                    </p>
+
+                                    <p class="agent-address">
+                                        <t t-esc="o.env.company.partner_id.contact_address or ''"/>
+                                    </p>
+
+                                </div>
+
+                                <div class="col-6 text-right">
+                                    <h1 class="logo-footer">
+                                        <t t-esc="o.property_name or ''"/>
+                                    </h1>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
+
+<!--Final-->

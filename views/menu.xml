@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem name="Broker Solution"
+              id="menu_property_root"
+              sequence="1"
+              groups="group_broker_user"
+              web_icon="real_estate_broker_solutions,static/description/icon.png" />
+
+        <menuitem name="Leads"
+                  id="menu_real_estate_crm_leads"
+                  parent="menu_property_root"
+                  action="crm.crm_lead_all_leads"
+                  sequence="3"/>
+
+        <menuitem name="Opportunities"
+                  id="menu_real_estate_crm_oppotunity"
+                  parent="menu_property_root"
+                  action="crm.action_your_pipeline"
+                  sequence="4"/>
+
+
+    <menuitem name="Configuration"
+              id="menu_real_estate_configuration"
+              parent="menu_property_root"
+              sequence="100"/>
+
+        <menuitem id="stages_config_menu"
+                  name="Stages"
+                  parent="menu_real_estate_configuration"
+                  action="crm.crm_stage_action"
+                  sequence="1"/>
+
+</odoo>

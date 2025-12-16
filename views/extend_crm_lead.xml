@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_offers"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        invisible="(type == 'lead') or (lead_type == 'listing')" groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="offer_count" widget="statinfo" string="Offers" groups="real_estate_broker_solutions.group_broker_user"/>
+                </button>
+
+                <button name="action_view_all_offers"
+                        string="Offers"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        invisible="(type == 'lead') or (lead_type == 'enquiry')" groups="real_estate_broker_solutions.group_broker_user">
+                </button>
+
+                <button name="action_view_all_deals"
+                        string="Deals"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-handshake-o"
+                        invisible="(type == 'lead') or (lead_type == 'enquiry')" groups="real_estate_broker_solutions.group_broker_user">
+                </button>
+
+                <button name="action_view_linked_listing_opportunity"
+                        force_save="1"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tag"
+                        invisible="lead_type == 'listing'" groups="real_estate_broker_solutions.group_broker_user">
+
+                    <field name="linked_listing_opportunity_id"
+                           string="Listing Opportunity"
+                           widget="statinfo"
+                           nolabel="1"
+                           readonly="1" groups="real_estate_broker_solutions.group_broker_user"/>
+                </button>
+
+                <button name="action_view_linked_opportunity"
+                        string="Enquiry Opportunity"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tag"
+                        invisible="(type == 'lead') or (lead_type == 'enquiry')" groups="real_estate_broker_solutions.group_broker_user">
+                </button>
+
+                <button name="action_view_deal"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-handshake-o"
+                        invisible="(type == 'lead') or (lead_type == 'listing')" groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="deal_count" widget="statinfo" string="Deals" groups="real_estate_broker_solutions.group_broker_user"/>
+                </button>
+
+            </div>
+            <xpath expr="//form/header" position="inside">
+                <button name="action_create_offer"
+                        string="Create Offer"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="type == 'lead' or lead_type == 'listing'" groups="real_estate_broker_solutions.group_broker_user"/>
+
+                <field name="state" widget="statusbar" options="{'clickable': '1'}"
+                       invisible="type == 'opportunity'" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_button_box')]" position="after">
+                <h1>
+                    <field name="lead_no" readonly="1" required="0" invisible=" type == 'opportunity'" groups="real_estate_broker_solutions.group_broker_user"/>
+                    <field name='opportunity_no' readonly='1' required='0' invisible="type == 'lead'" groups="real_estate_broker_solutions.group_broker_user"/>
+                </h1>
+            </xpath>
+
+            <xpath expr="//div[contains(@class, 'oe_title')]" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <!-- Hide Tags -->
+            <xpath expr="//group[@name='lead_priority']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='extra']" position="attributes">
+                    <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+               </xpath>
+               <xpath expr="//page[@name='lead']" position="attributes">
+                    <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+               </xpath>
+
+            <xpath expr="//field[@name='email_cc']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='function']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//group[@name='lead_partner']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//group[@name='lead_info']" position="before">
+                <separator string="Lead Information" invisible=" type == 'opportunity'" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+            <xpath expr="//group[@name='lead_info']/div/field[@name='contact_name']" position="replace">
+                <field name="partner_id"/>
+            </xpath>
+
+            <!-- Also replace the label if you want -->
+            <xpath expr="//group[@name='lead_info']/label[@for='contact_name']" position="replace">
+                <label for="partner_id" string="Customer"/>
+            </xpath>
+
+            <xpath expr="//sheet/group/group[5]/field[1]" position="before">
+                <separator string="Agent Info" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+<!--            <xpath expr="//button[@data-hotkey='v']" position="attributes">-->
+<!--                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>-->
+<!--            </xpath>-->
+
+            <xpath expr="//group" position="inside">
+                <group name="lead_classification" invisible=" type == 'opportunity' "  groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="currency_id" invisible="1" force_save="1"/>
+                    <field name="lead_source"/>
+                    <field name="lead_sub_source"/>
+                    <field name="lead_type" required='1'/>
+                    <field name="lead_scoring"/>
+                    <field name="rating"/>
+                    <field name="property_id"/>
+                    <field name="transaction_type"/>
+                    <field name="source_type"/>
+                    <field name="listing_type" invisible="lead_type == 'enquiry'"/>
+                    <field name="enquiry_type" invisible="lead_type == 'listing'"/>
+                    <field name="brokerage_amount" string="Brokerage Amount" readonly='1' force_save="1" invisible='1'/>
+                    <field name="listing_price" invisible="lead_type == 'enquiry'"/>
+                </group>
+
+                <group name="opportunity_informations" string="Opportunity Information" invisible=" type == 'lead' " groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="property_id"/>
+                    <field name="transaction_type"/>
+                    <field name="source_type"/>
+                    <field name="lead_type" string="Opportunity Type"/>
+                    <field name="listing_type" invisible="lead_type == 'enquiry'"/>
+                    <field name="enquiry_type" invisible="lead_type == 'listing'"/>
+                    <field name="brokerage_amount" readonly='1' force_save="1" string="Brokerage Amount"/>
+                    <field name="preferred_contact_method" string="Preferred Contact Method"/>
+                </group>
+
+                <group string="Documents Checklist" groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <field name="client_kyc_confirmed" string="Client KYC completed &amp; Signed"
+                               invisible="lead_type == 'enquiry'"/>
+                        <field name="buyer_kyc_confirmed" string="Client KYC completed &amp; Signed"
+                               invisible="lead_type == 'listing'"/>
+
+                        <field name="passport" invisible="type == 'lead'"/>
+                        <field name="signed_noc" invisible="type == 'lead'"/>
+
+                        <field name="emirates_id" invisible="type == 'lead'"/>
+                        <field name="signed_form_b" invisible="type == 'lead' or lead_type == 'listing'"/>
+                        <field name="signed_form_a" invisible="type == 'lead' or lead_type == 'enquiry' "/>
+                    </group>
+
+                </group>
+
+                <group name='commision_information' string='Commission Information' groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="brokerage_commission"/>
+                    <field name="agent_commission"/>
+
+                </group>
+            </xpath>
+
+            <xpath expr="//page[@name='internal_notes']" position="before">
+
+                <page string="General Preferences" groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <group>
+                            <field name="language_known" widget="many2many_tags"/>
+                            <field name="preferred_languages" widget="many2one_tags"/>
+                            <field name="budget_preference" invisible="lead_type == 'listing'"/>
+                            <field name="finance_position" invisible="lead_type == 'listing'"/>
+                            <field name="floor_height" invisible="lead_type == 'listing'"/>
+                            <field name="no_of_floors" invisible="lead_type == 'listing'"/>
+                            <field name="moving_in_date" invisible="lead_type == 'listing'"/>
+                            <field name="project_interested" invisible="lead_type == 'listing'"/>
+
+                        </group>
+                        <group>
+                            <field name="amenities_preference_ids" widget="many2many_tags"
+                                   invisible="lead_type == 'listing'"/>
+                            <field name="community_preferences_ids" widget="many2many_tags"
+                                   invisible="lead_type == 'listing'"/>
+                            <field name="bedroom_preferences_ids" widget="many2many_tags"
+                                   invisible="lead_type == 'listing'"/>
+                            <field name="lifestyle_preferences_ids" widget="many2many_tags"
+                                   invisible="lead_type == 'listing'"/>
+                            <field name="purpose_of_buying_ids" widget="many2many_tags"
+                                   invisible="lead_type == 'listing'"/>
+                            <field name="type_of_property_preference" invisible="lead_type == 'listing'"/>
+                            <field name="view_preference" widget="many2many_tags" invisible="lead_type == 'listing'"/>
+                            <field name="viewed_any_properties" invisible="lead_type == 'listing'"/>
+                        </group>
+                    </group>
+                </page>
+
+
+                <page string="Range Preferences" invisible="lead_type == 'listing'" groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <group string="Maximum">
+                            <field name="max_bathrooms"/>
+                            <field name="max_bed"/>
+                            <field name="max_price"/>
+                            <field name="max_size"/>
+                        </group>
+                        <group string="Minimum">
+                            <field name="min_bathroom"/>
+                            <field name="min_bed"/>
+                            <field name="min_price"/>
+                            <field name="min_size"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Property Info" groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <group string="Overview">
+                            <field name="unit_number" readonly="1" force_save="1"/>
+                            <field name="property_type" readonly="1" force_save="1"/>
+                            <!-- <field name="starting_price" readonly="1" force_save="1"/> -->
+                            <field name="shared" readonly="1" force_save="1"/>
+                        </group>
+                        <group string="Legal Information">
+                            <field name="trakheesi_number" readonly="1" force_save="1"/>
+                            <field name="rera_reg_no" readonly="1" force_save="1"/>
+                            <field name="title_deed_no" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Specifications" groups="real_estate_broker_solutions.group_broker_user">
+                        <group>
+                            <label for="build_up_area" string="Built-up Area"/>
+                            <div class="o_row">
+                                <field name="build_up_area" readonly="1" force_save="1"/>
+                                <field name="builtup_area_unit" nolabel="1" readonly="1" force_save="1"/>
+                            </div>
+                            <!-- <field name="plot_size" readonly="1" force_save="1"/> -->
+                            <field name="furnishing_status" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="year_built" readonly="1" force_save="1"/>
+                            <field name="building_age" readonly="1" force_save="1"/>
+
+                        </group>
+                    </group>
+
+                    <group string="Availability &amp; Status" >
+                        <group invisible="lead_type == 'listing'">
+                            <field name="availability" invisible="lead_type == 'listing'" readonly="1" force_save="1"/>
+                            <field name="availability_date"
+                                   invisible="lead_type == 'listing' or availability == 'available'" readonly="1"
+                                   force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="completion_status" invisible="lead_type == 'enquiry'" readonly="1"
+                                   force_save="1"/>
+                            <field name="expected_completion_date"
+                                   invisible="lead_type == 'enquiry' or completion_status != 'off_plan'  " readonly="1"
+                                   force_save="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Room &amp; Feature Counts">
+                        <group>
+                            <field name="bedrooms" readonly="1" force_save="1"/>
+                            <field name="bathrooms" readonly="1" force_save="1"/>
+                            <field name="kitchen" readonly="1" force_save="1"/>
+                            <field name="dining_rooms" readonly="1" force_save="1"/>
+                            <field name="reception" readonly="1" force_save="1"/>
+                            <field name="rooms" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="garages" readonly="1" force_save="1"/>
+                            <field name="patios" readonly="1" force_save="1"/>
+                            <field name="balcony" readonly="1" force_save="1"/>
+                            <field name="study" readonly="1" force_save="1"/>
+                            <field name="store_room" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Amenities &amp; Facilities">
+                        <group>
+                            <field name="parking" readonly="1" force_save="1"/>
+                            <field name="laundry" readonly="1" force_save="1"/>
+                            <field name="domestic_accommodation" readonly="1" force_save="1"/>
+                            <field name="security" readonly="1" force_save="1"/>
+                            <field name="pets_allowed" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="amenities_preference_ids" widget="many2many_tags" string="Amenities"
+                                   readonly="1" force_save="1"/>
+                            <field name="parking_type_ids" widget="many2many_tags" string="Parking Types" readonly="1"
+                                   force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Property Address" groups="real_estate_broker_solutions.group_broker_user">
+                    <group string="Property Address Details">
+                        <group>
+                            <field name="street_number" readonly="1" force_save="1"/>
+                            <field name="street_name" readonly="1" force_save="1"/>
+                            <field name="city" readonly="1" force_save="1"/>
+                            <field name="state_Province" readonly="1" force_save="1"/>
+                            <field name="full_address" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="country" readonly="1" force_save="1"/>
+                            <field name="postal_code" readonly="1" force_save="1"/>
+                            <field name="latitude" readonly="1" force_save="1"/>
+                            <field name="longitude" readonly="1" force_save="1"/>
+                            <field name="proximity" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- Owner Info -->
+                <page string="Owner Info" invisible="1" groups="real_estate_broker_solutions.group_broker_user">
+                    <group string="Owner Details">
+                        <group>
+                            <field name="owner_first_name"/>
+                            <field name="owner_last_name"/>
+                        </group>
+                        <group>
+                            <field name="owner_phone"/>
+                            <field name="owner_email"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- Listing Metadata -->
+                <page string="Listing Metadata" groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <group string="URL">
+                            <field name="virtual_tour_url"/>
+                            <field name="tour_360"/>
+                            <field name="url_main"/>
+                            <field name="url_secondary"/>
+                            <field name="url_other"/>
+                        </group>
+                    </group>
+                    <group string="Descriptions">
+                        <field name="description" colspan="2"/>
+                        <field name="description_arabic" colspan="2"/>
+                    </group>
+                </page>
+
+
+                <page string="Documents" invisible="type == 'lead'" groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="document_ids">
+                        <list create="0" delete="0">
+                            <field name="lead_document_id" readonly="1"/>
+                            <field name="file" filename="filename" widget="binary"/>
+                        </list>
+
+                        <form>
+                            <sheet>
+                                <div class="oe_title">
+                                    <h1>
+                                        <field name="name" string="FORM ID" nolabel='1'/>
+                                    </h1>
+                                </div>
+                                <group name="lead_info" string="Lead Information">
+                                    <field name="lead_id" readonly="1"/>
+
+                                </group>
+                                <group name="document_details" string="🗂️ Document Details">
+                                    <field name="lead_document_id" readonly="1"/>
+                                    <field name="file" filename="filename" widget="pdf_viewer"/>
+                                    <field name="filename" invisible="1"/>
+                                </group>
+
+                                <separator string="Contract Details"/>
+                                <group col="2">
+                                    <group>
+                                        <field name="contract_start_date" string="Contract Start Date"/>
+                                    </group>
+                                    <group>
+                                        <field name="contract_end_date" string="Contract End Date"/>
+                                    </group>
+                                </group>
+
+                                <group>
+                                    <field name="notes" placeholder="Add any additional contract notes..."/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+
+                <page string="KYC Document"
+                      invisible="type == 'lead' and state not in ['kyc','risk_review','qualified']" groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="government_ids">
+                        <list>
+                            <field name="name" string="KYC ID"/>
+                            <field name="state" widget="badge"/>
+                            <field name="expiry_date"/>
+                        </list>
+                        <form>
+                            <sheet>
+                                <header>
+                                    <field name="state" widget="statusbar" options="{'clickable': '1'}"
+                                           statusbar_visible="draft,pending,verified,rejected"/>
+                                </header>
+
+                                <div class="oe_title">
+                                    <h1>
+                                        <field name="name" string="KYC ID" nolabel='1'/>
+                                    </h1>
+                                </div>
+                                <group>
+                                    <!-- Radio Button Selection -->
+                                    <field name="id_type" widget="radio" options="{'horizontal': true}"/>
+
+                                    <!-- Common Fields -->
+                                    <group>
+                                        <field name="lead_id" readonly="True"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="issue_date" required="1"/>
+                                        <field name="expiry_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="document_copy" filename="filename" widget="pdf_viewer"
+                                               required="1"/>
+                                    </group>
+
+
+                                    <group invisible='id_type != "passport"' string="Passport Details">
+                                        <field name="passport_number" required="id_type == 'passport'"/>
+                                        <field name="passport_issue_country" required="id_type == 'passport'"/>
+                                    </group>
+
+                                    <group invisible='id_type != "emirated_id"' string="Emirates ID Details">
+                                        <field name="name_as_per_emirates_id" required="id_type == 'emirated_id'"/>
+                                        <field name="emirates_id_number" required="id_type == 'emirated_id'"/>
+                                    </group>
+
+                                    <group invisible='id_type != "other"' string="Other ID Details">
+                                        <field name="other_id_number" required="id_type == 'other'"/>
+                                    </group>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+                <page name="risk_analysis" string="Risk Analysis"
+                      invisible="type == 'lead' and state not in ['risk_review','qualified']" groups="real_estate_broker_solutions.group_broker_user">
+                    <field name="risk_analysis_ids">
+                        <list string="KYC Risk Analysis" create="true" edit="true" delete="true">
+
+                            <!-- <field name = "lead_id" /> -->
+                            <field name="name" string="Risk ID"/>
+                            <field name="risk_level" widget="badge"
+                                   decoration-success="risk_level == 'low'"
+                                   decoration-warning="risk_level == 'medium'"
+                                   decoration-danger="risk_level == 'high'"/>
+                            <field name="is_non_resident"/>
+                            <field name="has_sanctions_risk"/>
+                        </list>
+
+                        <form string="KYC Risk Analysis">
+                            <sheet>
+
+                                <div class="oe_title">
+                                    <h1>
+                                        <field name="name" string="Risk ID" nolabel='1'/>
+                                    </h1>
+                                </div>
+                                <separator string="Risk Factors"/>
+                                <group name="risk_factors">
+                                    <group>
+                                        <field name="is_non_resident"/>
+                                        <field name="is_pep"/>
+                                        <field name="has_adverse_media"/>
+                                        <field name="is_from_high_risk_country"/>
+                                        <field name="transaction_involves_high_risk_country"/>
+                                        <field name="is_large_cash_transaction"/>
+                                    </group>
+                                    <group>
+                                        <field name="involves_virtual_assets"/>
+                                        <field name="involves_third_party"/>
+                                        <field name="is_large_transaction_value"/>
+                                        <field name="is_non_face_to_face"/>
+                                        <field name="involves_dual_use_goods"/>
+                                        <field name="has_sanctions_risk"/>
+                                    </group>
+                                </group>
+
+                                <separator string="Assessment Results"/>
+                                <group name="assessment_results">
+                                    <group>
+                                        <field name="approval_date"/>
+                                        <field name="screening_result"/>
+                                        <field name="analyst_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="risk_level" widget="badge"
+                                               decoration-success="risk_level == 'low'"
+                                               decoration-warning="risk_level == 'medium'"
+                                               decoration-danger="risk_level == 'high'"/>
+                                    </group>
+                                </group>
+                                <group name="remarks">
+                                    <field name="remark" placeholder="Add detailed remarks here..."/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+                <page string="System Information"  groups="real_estate_broker_solutions.group_broker_user">
+                    <group>
+                        <group>
+                            <field name="create_uid" string="Created By" readonly="1"/>
+                            <field name="create_date" string="Created On" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="write_uid" string="Last Modified By" readonly="1"/>
+                            <field name="write_date" string="Last Modified On" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- Tree View -->
+
+    <record id="crm_case_tree_view_leads_inherit_replace_name" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit.replace.name</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+
+             <xpath expr="//field[@name='name']" position="attributes">
+               <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='email_from']" position="before">
+                <field name="display_name" string ="Lead Name" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='city']" position="after">
+                <field name="lead_type" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_opportunity_inherit_replace_name" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit.replace.name</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='name']" position="attributes">
+               <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='contact_name']" position="before">
+                <field name="display_name" string="Opportunity name" groups="real_estate_broker_solutions.group_broker_user"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="crm_lead_view_form_hide_all_quotation_buttons" model="ir.ui.view">
+        <field name="name">crm.lead.form.hide.quotations</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_sale_quotations_new']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_view_sale_quotation']" position="attributes">
+                <attribute name="groups">!real_estate_broker_solutions.group_broker_user</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

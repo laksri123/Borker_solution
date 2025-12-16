@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Brokerage Record -->
+    <record id="brokerage_record_company_rule" model="ir.rule">
+        <field name="name">Brokerage Record – Company Restriction</field>
+        <field name="model_id" ref="model_brokerage_record"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Brokerage Installment -->
+    <record id="brokerage_installment_company_rule" model="ir.rule">
+        <field name="name">Brokerage Installment – Company Restriction</field>
+        <field name="model_id" ref="model_brokerage_installment"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Commission Log -->
+    <record id="commission_log_company_rule" model="ir.rule">
+        <field name="name">Commission Log – Company Restriction</field>
+        <field name="model_id" ref="model_commission_log"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Property Amenity -->
+    <record id="property_amenity_company_rule" model="ir.rule">
+        <field name="name">Property Amenity – Company Restriction</field>
+        <field name="model_id" ref="model_property_amenity"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Property View -->
+    <record id="property_view_company_rule" model="ir.rule">
+        <field name="name">Property View – Company Restriction</field>
+        <field name="model_id" ref="model_property_view"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Property Community -->
+    <record id="property_community_company_rule" model="ir.rule">
+        <field name="name">Property Community – Company Restriction</field>
+        <field name="model_id" ref="model_property_community"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Bedroom Type -->
+    <record id="property_bedroom_type_company_rule" model="ir.rule">
+        <field name="name">Bedroom Type – Company Restriction</field>
+        <field name="model_id" ref="model_property_bedroom_type"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Lifestyle -->
+    <record id="property_lifestyle_company_rule" model="ir.rule">
+        <field name="name">Lifestyle – Company Restriction</field>
+        <field name="model_id" ref="model_property_lifestyle"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Purpose Buying -->
+    <record id="purpose_buying_company_rule" model="ir.rule">
+        <field name="name">Purpose Buying – Company Restriction</field>
+        <field name="model_id" ref="model_purpose_buying"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Language Config -->
+    <record id="language_conf_company_rule" model="ir.rule">
+        <field name="name">Language Config – Company Restriction</field>
+        <field name="model_id" ref="model_language_conf"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- Parking Type -->
+    <record id="parking_type_company_rule" model="ir.rule">
+        <field name="name">Parking Type – Company Restriction</field>
+        <field name="model_id" ref="model_parking_type"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+    <!-- External Portal -->
+    <record id="external_portal_company_rule" model="ir.rule">
+        <field name="name">External Portal – Company Restriction</field>
+        <field name="model_id" ref="model_external_portal"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+     <!--Lead Documents -->
+    <record id="lead_documents_company_rule" model="ir.rule">
+        <field name="name">Lead Documents – Company Restriction</field>
+        <field name="model_id" ref="model_lead_documents"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+     <!--Lead Documents Attachment -->
+    <record id="lead_documents_attachment_company_rule" model="ir.rule">
+        <field name="name">Lead Documents Attachment – Company Restriction</field>
+        <field name="model_id" ref="model_lead_documents_attachment"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+     <!--Real Estate Deal-->
+    <record id="real_estate_deal_company_rule" model="ir.rule">
+        <field name="name">Lead Documents Attachment – Company Restriction</field>
+        <field name="model_id" ref="model_real_estate_deal"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+     <!--Government Id-->
+    <record id="government_id_company_rule" model="ir.rule">
+        <field name="name">Government Id – Company Restriction</field>
+        <field name="model_id" ref="model_government_id"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+      <!--Offer Create-->
+    <record id="offer_create_company_rule" model="ir.rule">
+        <field name="name">Offer Create – Company Restriction</field>
+        <field name="model_id" ref="model_offer_create"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+      <!--Risk Analysis-->
+    <record id="risk_analysis_company_rule" model="ir.rule">
+        <field name="name">Risk Analysis – Company Restriction</field>
+        <field name="model_id" ref="model_risk_analysis"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+      <!--Property Propertys-->
+    <record id="property_property_company_rule" model="ir.rule">
+        <field name="name">Property Property – Company Restriction</field>
+        <field name="model_id" ref="model_property_property"/>
+        <field name="domain_force">[('company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('real_estate_broker_solutions.group_broker_user'))]"/>
+    </record>
+
+ 
+
+</odoo>
+
